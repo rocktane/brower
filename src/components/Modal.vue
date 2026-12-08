@@ -232,6 +232,11 @@ export default defineComponent({
   background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
+  align-items: flex-start;
+  /* The modal can be taller than the viewport (long script, small screens) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
   user-select: none;
   z-index: 1000;
 }
@@ -243,7 +248,7 @@ export default defineComponent({
   position: relative;
   width: 50%;
   height: fit-content;
-  margin-top: 9rem;
+  margin: 9rem 0 2rem;
   box-shadow: 0px 0px 10px 0px rgba(255, 255, 255, 0.5);
   &.mdl-gold {
     border: 2px solid #b28350;
@@ -339,5 +344,47 @@ textarea {
 
 .warning:last-child {
   margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .modal-content {
+    width: 80%;
+  }
+}
+
+/* Mobile: near full-width sheet, script kept on its lines, stacked buttons */
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 1rem 0.75rem;
+  }
+  .modal-content {
+    width: 100%;
+    margin: 0;
+    padding: 0.75em 1em 3.5em;
+    & h2 {
+      margin-top: 0.4em;
+      padding-right: 3em;
+    }
+    & p {
+      font-size: 0.95em;
+    }
+  }
+  textarea {
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0;
+    max-height: 45vh;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+  .buttons {
+    flex-direction: column;
+    gap: 1.25em;
+    & .btn {
+      width: 100%;
+    }
+  }
 }
 </style>

@@ -4,10 +4,21 @@
       <h2>{{ t("message.subtitle") }}</h2>
       <div class="legend-wrapper">
         <div class="legend">
-          <div class="legend-item search-hint">
-            <span>{{ $i18n.locale === 'fr' ? 'Rechercher avec' : 'Search with' }}</span>
-            <kbd>⌘</kbd> + <kbd>K</kbd>
-          </div>
+          <button
+            type="button"
+            class="legend-item search-hint"
+            @click="$emit('open-search')"
+          >
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.75" />
+              <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="search-label">{{ $i18n.locale === 'fr' ? 'Rechercher' : 'Search' }}</span>
+            <span class="search-shortcut">
+              <span>{{ $i18n.locale === 'fr' ? 'avec' : 'with' }}</span>
+              <kbd>⌘</kbd> + <kbd>K</kbd>
+            </span>
+          </button>
          </div>
          <div class="legend">
           <div class="legend-item">
@@ -105,6 +116,7 @@ const orderedCategories = [
 
 export default defineComponent({
   name: "CheckList",
+  emits: ["open-search"],
   components: {
     Bubble,
     useI18n,
@@ -361,7 +373,22 @@ export default defineComponent({
       align-items: center;
       color: rgb(101, 101, 101);
       &.search-hint {
+        font: inherit;
         font-weight: 500;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        gap: 0.3em;
+        .search-icon {
+          display: none;
+        }
+        .search-shortcut {
+          display: flex;
+          align-items: center;
+          gap: 0.3em;
+        }
         kbd {
           padding: 0.2rem 0.4rem;
           background: white;
@@ -378,6 +405,92 @@ export default defineComponent({
       color: rgb(200, 200, 200);
       font-size: 1.2em;
       margin: 0 0.2em;
+    }
+  }
+}
+
+/* Mobile: two columns of compact cards, wrapping header and legend */
+@media (max-width: 700px) {
+  .content {
+    width: calc(100% - 2em);
+  }
+
+  .instructions {
+    margin-top: 1em;
+    margin-bottom: 2.5em;
+    gap: 0.75em;
+    & h2 {
+      margin-right: 0;
+      font-size: 1.4em;
+    }
+    .legend-wrapper {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .legend {
+      flex-wrap: wrap;
+      gap: 0.4em 1em;
+      padding: 0.5em 0.75em;
+      font-size: 0.9em;
+    }
+    /* No ⌘K on touch screens: the hint becomes a search button */
+    .legend:has(.search-hint) {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0;
+      border-style: solid;
+      background-color: white;
+    }
+    /* Same nesting depth as the base rule: scoped CSS adds an attribute per
+       level, so a flatter selector would lose on specificity. */
+    .legend {
+      & .legend-item {
+        &.search-hint {
+          width: 100%;
+          padding: 0.7em 0.9em;
+          .search-icon {
+            display: block;
+          }
+          .search-shortcut {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  .category {
+    padding: 14px 10px 10px;
+    margin-bottom: 2.5em;
+    & h3 {
+      left: 16px;
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    label {
+      width: auto;
+      min-width: 0;
+      padding: 0.75em 0.5em;
+      gap: 0.35rem;
+      & img {
+        max-height: 40px;
+      }
+      & .name {
+        font-size: 0.9em;
+        text-align: center;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      .star,
+      .new,
+      .heart {
+        padding: 6px;
+        height: 14px;
+      }
     }
   }
 }

@@ -39,7 +39,9 @@ const { t } = useI18n();
 <style scoped>
 footer {
   width: 100%;
-  height: 200px;
+  min-height: 200px;
+  padding: 1.5em 0;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -56,6 +58,8 @@ footer {
   }
   & p {
     width: 90%;
+    /* The "~~~~" separator is one unbreakable word: clip it on narrow screens */
+    overflow: hidden;
   }
 }
 
