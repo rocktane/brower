@@ -69,6 +69,10 @@ The app uses a sophisticated caching and fallback system:
 4. Background refresh in development mode only
 5. Production uses pre-bundled data to avoid runtime fetching issues
 
+### App Logos
+
+Logos are self-hosted in `src/assets/logos/<code>.png|svg` (128px max, PNG or small SVG) and substituted by `withLocalLogo` (`src/services/logos.ts`) at the output of `initializeDataService`. The Google Sheet `logo` URL is only a fallback for apps without a local file: when adding an app to the sheet, also drop its logo here, named after its `code`.
+
 ### Important Patterns
 
 - **Environment Variables**: Uses `import.meta.env.VITE_GOOGLE_SHEET_URL` for Google Sheet URL

@@ -6,6 +6,7 @@ const GOOGLE_SHEET_URL = import.meta.env.VITE_GOOGLE_SHEET_URL;
 
 // Direct import of db.json data for bundling at build time
 import defaultData from '../db.json';
+import { withLocalLogo } from "./logos";
 
 // Interface for item data
 export interface Item {
@@ -527,6 +528,10 @@ export async function forceRefreshData(): Promise<Item[]> {
  * It will check if we need to refresh data and return the initial data
  */
 export async function initializeDataService(): Promise<Item[]> {
+  return (await loadInitialItems()).map(withLocalLogo);
+}
+
+async function loadInitialItems(): Promise<Item[]> {
   // Track our initial data source for analytics and debugging
   let initialDataSource = 'unknown';
   let initialData: Item[] = [];
