@@ -119,7 +119,12 @@ onUnmounted(() => {
   </div>
   <Modal v-if="showModal" @close="showModal = false" />
   <SearchModal v-if="showSearchModal" :items="items" @close="showSearchModal = false" />
-  <List :items="items" :loading="loading" :fetchError="fetchError || undefined" />
+  <List
+    :items="items"
+    :loading="loading"
+    :fetchError="fetchError || undefined"
+    @open-search="showSearchModal = true"
+  />
   <p class="post" :class="[$i18n.locale === 'fr' ? 'post-gold' : 'post-green']">
     {{ t("message.last_word") }}
     <a href="https://twitter.com/rcktne">@rcktne</a>
@@ -291,6 +296,49 @@ button:disabled {
         background-color: #b3eab1;
       }
     }
+  }
+}
+
+/* Mobile: title + languages on the first row, install button full width below */
+@media (max-width: 700px) {
+  .elements {
+    flex-wrap: wrap;
+    row-gap: 0.75em;
+    padding-top: 0.25em;
+  }
+  .title {
+    gap: 0.6em;
+  }
+  #logo {
+    font-size: large;
+    width: 30px;
+    height: 30px;
+    margin-top: 6px;
+  }
+  h1 {
+    font-size: 1.9em;
+  }
+  .buttons {
+    display: contents;
+  }
+  .languages {
+    margin-right: 0;
+    gap: 0.5em;
+    & .btn {
+      padding: 0.4em 0.7em;
+      font-size: 0.9em;
+    }
+  }
+  #install-button {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 0.25em;
+  }
+}
+
+@media (max-width: 360px) {
+  h1 {
+    font-size: 1.5em;
   }
 }
 </style>

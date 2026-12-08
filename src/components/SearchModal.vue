@@ -486,9 +486,42 @@ const setItemRef = (el: any, index: number) => {
 }
 
 @media (max-width: 600px) {
+  .search-modal-overlay {
+    padding: 1rem 0.75rem 0;
+  }
+
   .search-modal {
-    max-width: 95%;
+    width: 100%;
+    max-width: none;
+    /* dvh follows the on-screen keyboard and the browser bars */
     max-height: 80vh;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .search-header,
+  .search-footer {
+    padding: 0.75rem;
+  }
+
+  .search-input {
+    /* 16px minimum keeps iOS Safari from zooming on focus */
+    font-size: 16px;
+  }
+
+  .search-item {
+    padding: 0.6rem 0.5rem;
+  }
+
+  .item-icon {
+    margin-right: 0.6rem;
+  }
+
+  .item-name {
+    font-size: 1rem;
+  }
+
+  .search-footer {
+    justify-content: flex-end;
   }
 
   .item-icon {
